@@ -39,12 +39,14 @@ package com.Moses.W.N.sokohub.ui.screens.auth
                 import androidx.compose.ui.tooling.preview.Preview
                 import androidx.compose.ui.unit.dp
                 import androidx.compose.ui.unit.sp
+                import androidx.navigation.NavController
+                import androidx.navigation.compose.rememberNavController
                 import com.Moses.W.N.sokohub.R
                 import com.Moses.W.N.sokohub.ui.theme.Yellow
                 import com.Moses.W.N.sokohub.ui.theme.Yellow
 
                 @Composable
-                fun RegisterScreen (){
+                fun RegisterScreen (navController: NavController){
 
 
 
@@ -215,6 +217,6 @@ package com.Moses.W.N.sokohub.ui.screens.auth
 @Preview(showBackground = true)
 @Composable
 fun RegisterScreenPreview(){
-    RegisterScreen()
+    RegisterScreen(rememberNavController())
 
 }
