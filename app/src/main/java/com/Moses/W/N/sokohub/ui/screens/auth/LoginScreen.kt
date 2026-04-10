@@ -18,6 +18,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -39,28 +40,32 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.Moses.W.N.sokohub.R
+import com.Moses.W.N.sokohub.navigation.ROUT_HOME
+import com.Moses.W.N.sokohub.navigation.ROUT_REGISTER
+import com.Moses.W.N.sokohub.ui.theme.Blue
 import com.Moses.W.N.sokohub.ui.theme.Yellow
 
 @Composable
-fun LoginScreen (navController: NavController){
-
+fun LoginScreen (navController: NavController) {
 
 
     Column(
 
         modifier = Modifier
             .fillMaxSize()
-            .paint(painter = painterResource(R.drawable.img_7), contentScale = ContentScale.FillBounds),
+            .paint(
+                painter = painterResource(R.drawable.img_7),
+                contentScale = ContentScale.FillBounds
+            ),
 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
 
 
-
     ) {
 
         Image(
-            painter= painterResource(R.drawable.img),
+            painter = painterResource(R.drawable.img),
             contentDescription = "register",
             modifier = Modifier.size(200.dp),
 
@@ -83,7 +88,7 @@ fun LoginScreen (navController: NavController){
         OutlinedTextField(
 
             value = email,
-            onValueChange = {email= it},
+            onValueChange = { email = it },
             modifier = Modifier.width(350.dp),
             leadingIcon = { Icon(imageVector = Icons.Default.Email, contentDescription = "") },
             placeholder = { Text(text = "Email") },
@@ -101,15 +106,15 @@ fun LoginScreen (navController: NavController){
         OutlinedTextField(
 
             value = password,
-            onValueChange = {password = it},
+            onValueChange = { password = it },
             modifier = Modifier.width(350.dp),
             leadingIcon = { Icon(imageVector = Icons.Default.Lock, contentDescription = "") },
             placeholder = { Text(text = "PassWord") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             colors = OutlinedTextFieldDefaults.colors(
-                unfocusedTextColor = Yellow,
+                unfocusedTextColor = Blue,
                 focusedTextColor = Color.Black,
-                unfocusedTrailingIconColor = Yellow,
+                unfocusedTrailingIconColor = Blue,
 
                 ),
             visualTransformation = PasswordVisualTransformation()
@@ -118,7 +123,7 @@ fun LoginScreen (navController: NavController){
         Spacer(modifier = Modifier.width(10.dp))
         Button(
             shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(Yellow),
+            colors = ButtonDefaults.buttonColors(Blue),
             modifier = Modifier.width(350.dp),
             onClick = {}
 
@@ -130,52 +135,39 @@ fun LoginScreen (navController: NavController){
                 )
         }
         Spacer(modifier = Modifier.width(10.dp))
-        Text(
-            text = "Don't have an account?? Register",
-            fontSize = 12.sp,
+        TextButton(onClick = { navController.navigate(ROUT_REGISTER) }) {
+
+            Text(
+                text = "Don't have an account?? Register",
+                fontSize = 12.sp,
 
 
-            )
+                )
 
 
+        }
+        TextButton(onClick = { navController.navigate(ROUT_HOME) }) {
+
+            Text(
+                text = "Don't have an account?? Register",
+                fontSize = 12.sp,
 
 
+                )
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        }
     }
 
-}
-
-@Preview(showBackground = true)
+}@Preview(showBackground = true)
 @Composable
-fun LoginScreenPreview(){
+fun LoginScreenPreview() {
     LoginScreen(rememberNavController())
 
 }
+
+
+
+
+
+

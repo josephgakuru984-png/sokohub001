@@ -21,6 +21,7 @@ package com.Moses.W.N.sokohub.ui.screens.auth
                 import androidx.compose.material3.OutlinedTextField
                 import androidx.compose.material3.OutlinedTextFieldDefaults
                 import androidx.compose.material3.Text
+                import androidx.compose.material3.TextButton
                 import androidx.compose.runtime.Composable
                 import androidx.compose.runtime.getValue
                 import androidx.compose.runtime.mutableStateOf
@@ -42,6 +43,9 @@ package com.Moses.W.N.sokohub.ui.screens.auth
                 import androidx.navigation.NavController
                 import androidx.navigation.compose.rememberNavController
                 import com.Moses.W.N.sokohub.R
+                import com.Moses.W.N.sokohub.navigation.ROUT_LOGIN
+                import com.Moses.W.N.sokohub.navigation.ROUT_REGISTER
+                import com.Moses.W.N.sokohub.ui.theme.Blue
                 import com.Moses.W.N.sokohub.ui.theme.Yellow
                 import com.Moses.W.N.sokohub.ui.theme.Yellow
 
@@ -65,7 +69,7 @@ package com.Moses.W.N.sokohub.ui.screens.auth
 
 
                             )
-                        Spacer(modifier = Modifier.width(20.dp))
+
 
 
         Spacer(modifier = Modifier.width(20.dp))
@@ -87,9 +91,9 @@ package com.Moses.W.N.sokohub.ui.screens.auth
             placeholder = { Text(text = "Username") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
             colors = OutlinedTextFieldDefaults.colors(
-                unfocusedTextColor = Yellow,
+                unfocusedTextColor = Blue,
                 focusedTextColor = Color.Black,
-                unfocusedTrailingIconColor = Yellow,
+                unfocusedTrailingIconColor = Blue,
 
             )
 
@@ -105,9 +109,9 @@ package com.Moses.W.N.sokohub.ui.screens.auth
             placeholder = { Text(text = "Email") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             colors = OutlinedTextFieldDefaults.colors(
-                unfocusedTextColor = Yellow,
+                unfocusedTextColor = Blue,
                 focusedTextColor = Color.Black,
-                unfocusedTrailingIconColor = Yellow,
+                unfocusedTrailingIconColor = Blue,
 
             )
 
@@ -153,7 +157,7 @@ package com.Moses.W.N.sokohub.ui.screens.auth
         Spacer(modifier = Modifier.width(10.dp))
         Button(
             shape = RoundedCornerShape(10.dp),
-            colors = ButtonDefaults.buttonColors(Yellow),
+            colors = ButtonDefaults.buttonColors(Blue),
             modifier = Modifier.width(350.dp),
             onClick = {}
 
@@ -165,12 +169,28 @@ package com.Moses.W.N.sokohub.ui.screens.auth
                 )
         }
         Spacer(modifier = Modifier.width(10.dp))
-        Text(
-            text = "All ready have an account ??? Login",
-            fontSize = 12.sp,
+
+                        TextButton(onClick = {navController.navigate(route = ROUT_LOGIN)}) {
+                            Text(
+                                text = "All ready have an account ??? Login",
+                                fontSize = 12.sp,
 
 
-            )
+                                )
+
+
+
+
+
+
+                            }
+
+
+
+
+
+
+
 
 
 

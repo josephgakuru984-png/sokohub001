@@ -29,6 +29,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.Moses.W.N.sokohub.R
 import com.Moses.W.N.sokohub.navigation.ROUT_HOME
+import com.Moses.W.N.sokohub.navigation.ROUT_REGISTER
 import com.Moses.W.N.sokohub.ui.theme.Yellow
 import com.Moses.W.N.sokohub.ui.theme.Yellow
 import com.Moses.W.N.sokohub.ui.theme.Yellow
@@ -81,7 +82,7 @@ fun OnBoardingScreen(navController: NavController){
             shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.buttonColors(Yellow),
             modifier = Modifier.width(350.dp),
-            onClick = {navController.navigate(ROUT_HOME)}
+            onClick = {navController.navigate(ROUT_REGISTER)}
 
 
         ) {

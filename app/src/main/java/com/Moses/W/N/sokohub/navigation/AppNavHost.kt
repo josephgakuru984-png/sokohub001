@@ -9,6 +9,7 @@ import androidx.navigation.compose.rememberNavController
 import com.Moses.W.N.sokohub.ui.screens.about.AboutScreen
 import com.Moses.W.N.sokohub.ui.screens.auth.LoginScreen
 import com.Moses.W.N.sokohub.ui.screens.auth.RegisterScreen
+import com.Moses.W.N.sokohub.ui.screens.intent.IntentScreen
 import com.Moses.W.N.sokohub.ui.screens.service.ServiceScreen
 
 import com.serah.sokohub.ui.screens.home.HomeScreen
@@ -49,8 +50,14 @@ fun AppNavHost(
             ServiceScreen(navController)
 
         }
+        composable(ROUT_Intent) {
+            IntentScreen(navController)
 
         }
+
+        }
+
+
 
 
     }
