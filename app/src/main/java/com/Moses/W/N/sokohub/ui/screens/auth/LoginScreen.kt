@@ -1,5 +1,7 @@
 package com.Moses.W.N.sokohub.ui.screens.auth
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -40,11 +43,13 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.Moses.W.N.sokohub.R
+import com.Moses.W.N.sokohub.data.AuthViewModel
 import com.Moses.W.N.sokohub.navigation.ROUT_HOME
 import com.Moses.W.N.sokohub.navigation.ROUT_REGISTER
 import com.Moses.W.N.sokohub.ui.theme.Blue
 import com.Moses.W.N.sokohub.ui.theme.Yellow
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun LoginScreen (navController: NavController) {
 
@@ -121,11 +126,16 @@ fun LoginScreen (navController: NavController) {
 
         )
         Spacer(modifier = Modifier.width(10.dp))
+
+        val context = LocalContext.current
+        val authViewModel = AuthViewModel(navController, context)
         Button(
             shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.buttonColors(Blue),
             modifier = Modifier.width(350.dp),
-            onClick = {}
+            onClick = {
+                authViewModel.run { login(email, password) }
+            }
 
 
         ) {
@@ -159,7 +169,10 @@ fun LoginScreen (navController: NavController) {
         }
     }
 
-}@Preview(showBackground = true)
+}
+
+@RequiresApi(Build.VERSION_CODES.O)
+@Preview(showBackground = true)
 @Composable
 fun LoginScreenPreview() {
     LoginScreen(rememberNavController())
