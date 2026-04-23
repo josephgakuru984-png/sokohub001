@@ -9,3 +9,8 @@ const val ROUT_SERVICE = "service"
 const val ROUT_Intent = "intent"
 const val ROUT_SplashScreen = "splashscreen"
 const val ROUT_Scaffold = "scaffold"
+
+//product functionality
+const val ROUTE_ADD_PRODUCT = "addproduct"
+const val ROUTE_VIEW_PRODUCTS = "viewproducts"
+const val ROUTE_UPDATE_PRODUCT = "update_product/{productId}"

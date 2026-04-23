@@ -9,9 +9,8 @@ import com.Moses.W.N.sokohub.models.User
 import com.Moses.W.N.sokohub.navigation.ROUT_HOME
 import com.Moses.W.N.sokohub.navigation.ROUT_ITEM
 import com.Moses.W.N.sokohub.navigation.ROUT_REGISTER
-
-
-
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.FirebaseDatabase
 
 
 class AuthViewModel(var navController: NavController, var context: Context){

@@ -1,5 +1,9 @@
 package com.Moses.W.N.sokohub.models
 
-class User(username: String, email: String, password: String, uid: Any, role: String) {
-
-}
+data class User(
+    val username: String = "",
+    val email: String = "",
+    val password: String = "",
+    val uid: String = "",
+    val role: String = "user"
+)
